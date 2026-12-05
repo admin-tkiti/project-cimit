@@ -156,3 +156,26 @@ Setelah menjalankan database seeder (`npm run seed`), gunakan kredensial berikut
    - **Delete:** Klik **Hapus** -> pastikan muncul dialog konfirmasi, klik **Ya, Hapus**, dan pastikan data terhapus dari tabel dan database.
 4. **Logout:**
    - Klik tombol **Logout** -> pastikan diarahkan kembali ke `/login` dan tidak bisa mengakses `/dashboard` tanpa login ulang.
+
+---
+
+## 11. Deployment dengan Docker Compose
+
+Proyek ini juga sudah dilengkapi `docker-compose.yml`, `backend/Dockerfile`, dan `frontend/Dockerfile` (Nginx + reverse proxy `/api/`).
+
+### Menjalankan dengan Docker Compose
+
+1. Pastikan **Docker** dan **Docker Compose** sudah terpasang.
+2. (Opsional) Atur environment variables (`DB_PASSWORD`, `JWT_SECRET`, `FRONTEND_PORT`) melalui file `.env` di root proyek atau langsung lewat environment shell.
+3. Jalankan perintah berikut di root proyek:
+   ```bash
+   docker compose up -d --build
+   ```
+4. Docker Compose akan otomatis:
+   - Menjalankan container MySQL 8.0 dan mengimpor `database/schema.sql`.
+   - Menjalankan seeder akun admin (`admin` / `admin123`) dan menyalakan server backend di port `5000`.
+   - Mem-build frontend React dan menyajikannya melalui Nginx di `http://localhost:8080`.
+5. Untuk menghentikan container:
+   ```bash
+   docker compose down
+   ```
